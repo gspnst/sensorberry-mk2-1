@@ -1,0 +1,22 @@
+[Unit]
+Description=Proximity Monitor Mk2.1
+Documentation=https://github.com/your-username/proximity-monitor
+After=network.target bluetooth.target
+Wants=bluetooth.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/proximity-monitor
+ExecStartPre=/usr/bin/hciconfig hci0 up
+ExecStart=/opt/proximity-monitor/venv/bin/python app.py
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+# Grant raw Bluetooth socket access without full root
+AmbientCapabilities=CAP_NET_RAW CAP_NET_ADMIN
+CapabilityBoundingSet=CAP_NET_RAW CAP_NET_ADMIN
+
+[Install]
+WantedBy=multi-user.target
